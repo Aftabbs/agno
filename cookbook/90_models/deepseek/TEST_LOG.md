@@ -52,6 +52,16 @@ Tested against the DeepSeek V4 API (`DEEPSEEK_API_KEY` set) on 2026-05-29.
 
 ---
 
+### pdf_input.py
+
+**Status:** PASS
+
+**Description:** Tested on 2026-12-03 against the live DeepSeek API. Sends `ThaiRecipes.pdf` (`File(url=...)`) to `deepseek-v4-flash`, first sync, then async + streaming with the same `File`. The model uploads the PDF once through the Files API (purpose `text_recognition`) and references it with a flat `{"type": "file", "file_id": ...}` part.
+
+**Result:** Both runs answered from the PDF (suggested Tom Kha Gai with its ingredients; listed shrimps, coconut milk and fish sauce). One upload in total: the second run reused the `deepseek://` id written back to the `File`.
+
+---
+
 ### Notes
 
 - `tool_use.py`, `structured_output.py`, `reasoning_agent.py`, `thinking_tool_calls.py`
